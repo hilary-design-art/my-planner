@@ -44,11 +44,21 @@ li{display:flex;gap:8px}li label{flex:1;overflow-wrap:anywhere}input:checked+spa
 .bit{position:fixed;top:-20px;width:11px;height:16px;z-index:20;pointer-events:none;animation:fall 2.2s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 #cheer{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--sun);color:#14281f;padding:12px 20px;border-radius:30px;font-weight:700;z-index:21;width:max-content;max-width:90%}
 @media(prefers-reduced-motion:reduce){.bit{display:none}}
+
+/* January–February 2027 exam planner */
+.exam-hero{background:linear-gradient(135deg,#f7f3e6,#efe4c9);border:2px solid var(--sun);color:var(--ink);border-radius:14px;padding:18px;margin:14px 0}
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.exam-panel{background:var(--paper);color:var(--ink);border-radius:12px;padding:14px}
+.exam-panel h3{margin-bottom:8px}.exam-panel label{display:block;margin:8px 0}.exam-panel input,.exam-panel textarea,.exam-panel select{width:100%;margin-top:4px}.exam-panel input[type=checkbox]{width:auto;margin-right:7px}
+.exam-week{border-left:6px solid var(--sun);padding:10px 12px;margin:10px 0;background:#fff9e9;border-radius:6px;color:var(--ink)}
+.exam-muted{color:#52645a;font-size:.9rem}.exam-routine{display:grid;grid-template-columns:100px 1fr;gap:6px;padding:6px 0;border-bottom:1px solid #17613f22}
+.exam-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.exam-tabs button[aria-pressed=true]{background:var(--side);color:white}
+@media(max-width:640px){.exam-routine{grid-template-columns:85px 1fr}}
 </style></head><body>
 <nav id="nav"></nav><main>
 <h1 id="title"></h1><div id="sub"></div><div id="msg" role="status"></div>
-<section id="hq"><div class="row"><input type="text" id="q" placeholder="Search everything" aria-label="Search"></div><div id="folders" class="folders"></div>
-<form id="add" class="row"><select id="type" aria-label="Type"><option value="task">Task</option><option value="event">Appointment</option></select><input type="text" id="what" required placeholder="What’s coming up?" aria-label="Task or appointment"><input type="date" id="when" aria-label="Date"><button>Add</button></form>
+<form id="add" class="row"><select id="type" aria-label="Type"><option value="task">✅ Task</option><option value="deadline">⏰ Deadline</option><option value="exam">📝 Exam or CAT</option><option value="class">📚 Class</option><option value="event">📌 Appointment</option><option value="birthday">🎂 Birthday</option><option value="faith">🙏 Church or Bible study</option><option value="money">💰 Money</option><option value="social">🎉 Fun and friends</option><option value="health">💪 Health and movement</option></select><input type="text" id="what" required placeholder="What’s coming up?" aria-label="Task or appointment"><input type="date" id="when" aria-label="Date"><button>Add</button></form><section id="hq"><div class="row"><input type="text" id="q" placeholder="Search everything" aria-label="Search"></div><div id="folders" class="folders"></div>
+
 <div class="two"><div class="box"><h3>Priorities and tasks</h3><ul id="tasks"></ul></div><div class="box"><h3>Appointments and events</h3><ul id="events"></ul></div></div></section>
 <section id="work"><form id="f" class="row">
 <input type="text" id="t" placeholder="A dream, e.g. Visit Zanzibar" required aria-label="Your dream">
@@ -60,9 +70,25 @@ li{display:flex;gap:8px}li label{flex:1;overflow-wrap:anywhere}input:checked+spa
 <div id="pins"></div></section>
 <section id="profile"><div class="box"><img id="face" class="face" alt="Profile picture"><label>Change picture <input type="file" id="pic" accept="image/*"></label><p><label>Name <input type="text" id="name"></label></p><label>Bio<textarea id="bio" rows="5" placeholder="Who are you becoming?"></textarea></label></div><div class="box" style="margin-top:14px"><h3>Backup and move</h3><p><button type="button" id="exp">Download backup</button></p><label>Restore from a file <input type="file" id="imp" accept=".json,application/json"></label><p>Restoring replaces what is here. Journal entries are not included.</p></div><div class="box" style="margin-top:14px"><h3>Customise my dashboard</h3><div class="row" id="themes"></div><p><label>Background <input type="color" id="cbg"></label> <label>Sidebar <input type="color" id="cside"></label> <label>Accent <input type="color" id="csun"></label></p><p><label>Print <select id="print"><option value="zebra">Zebra</option><option value="dots">Polka dots</option><option value="stripes">Stripes</option><option value="plain">Plain</option></select></label></p><p><label>Dashboard name <input type="text" id="dash" placeholder="2027 Life HQ"></label></p><p>Show on Headquarters: <label><input type="checkbox" id="s-folders"> Folders</label> <label><input type="checkbox" id="s-add"> Quick add</label> <label><input type="checkbox" id="s-lists"> Tasks and appointments</label></p></div></section>
 <section id="journal"><form id="j" class="box"><h3>Today’s entry</h3><input type="date" id="jd" required aria-label="Entry date"><textarea id="jt" rows="5" placeholder="How was today?" aria-label="Journal entry"></textarea><p><label>Photos and videos <input type="file" id="jf" accept="image/*,video/*" multiple></label></p><p><label>Audio file <input type="file" id="ja" accept="audio/*"></label></p><p><button type="button" id="rec">Record voice note</button> <span id="rs" role="status"></span></p><div id="voice"></div><button>Save entry</button></form><div id="entries"></div></section>
-<section id="exams"><p class="box" id="today"></p><h2>Units and examination timetable</h2><p>Dates and venues are blank until your official timetable is out.</p><div id="units"></div>
+<section id="exams">
+<div class="exam-hero"><p class="tag">JANUARY–FEBRUARY 2027 · BBIT 2.2</p><h2 style="margin-top:4px">Exam preparation headquarters</h2><p>January is for learning, practising and closing knowledge gaps. February is for final revision and examinations. Add official exam dates and venues when DeKUT releases the timetable.</p><div class="exam-tabs"><button type="button" data-exam-tab="jan" aria-pressed="true">January · Preparation</button><button type="button" data-exam-tab="feb" aria-pressed="false">February · Exams</button><button type="button" data-exam-tab="daily" aria-pressed="false">Daily study routine</button></div></div>
+<div id="exam-jan" class="exam-grid">
+ <div class="exam-panel"><h3>January weekly targets</h3><div class="exam-week"><b>Week 1</b><br>Advanced OOP and Application & Event Driven Programming: first revision and practical exercises.</div><div class="exam-week"><b>Week 2</b><br>Front-End Development and Operations Research: concepts, coding and worked problems.</div><div class="exam-week"><b>Week 3</b><br>Probability & Statistics II and Introduction to Taxation: formulas, examples and practice.</div><div class="exam-week"><b>Week 4</b><br>Principles of Procurement and Communication Skills; begin mixed timed papers.</div><p class="exam-muted">Keep revisiting earlier subjects throughout the month. Adjust these weeks to your actual pace and lecture schedule.</p></div>
+ <div class="exam-panel"><h3>January study checklist</h3><div id="jan-checks"></div></div>
+ <div class="exam-panel"><h3>Weekly study rotation</h3><p>Monday · Advanced OOP</p><p>Tuesday · Event Driven Programming</p><p>Wednesday · Front-End Development</p><p>Thursday · Operations Research</p><p>Friday · Probability & Statistics II</p><p>Saturday · Taxation and Procurement</p><p>Sunday · Communication Skills and cumulative revision</p></div>
+</div>
+<div id="exam-feb" class="exam-grid" hidden>
+ <div class="exam-panel"><h3>February examination checklist</h3><div id="feb-checks"></div><p class="exam-muted">Use the official examination timetable to order your final revision. Dates below remain editable and are not assumed.</p></div>
+ <div class="exam-panel"><h3>Exam-day preparation</h3><div id="examday-checks"></div></div>
+ <div class="exam-panel"><h3>Official timetable notes</h3><label>Exam period / important announcements<textarea id="official-notes" rows="5" placeholder="Paste or type official timetable details here..."></textarea></label></div>
+</div>
+<div id="exam-daily" class="exam-grid" hidden>
+ <div class="exam-panel"><h3>Daily study routine</h3><div class="exam-routine"><b>6:00 AM</b><span>Wake up, prayer and morning routine</span></div><div class="exam-routine"><b>6:30 AM</b><span>Breakfast and get ready</span></div><div class="exam-routine"><b>7:00 AM</b><span>Quick recall of yesterday's work</span></div><div class="exam-routine"><b>8 AM–4 PM</b><span>Lectures / scheduled academic activities</span></div><div class="exam-routine"><b>4:00 PM</b><span>Meal and rest</span></div><div class="exam-routine"><b>5–6:30 PM</b><span>Main revision session</span></div><div class="exam-routine"><b>6:30 PM</b><span>Dinner and break</span></div><div class="exam-routine"><b>7–8:30 PM</b><span>Second revision session</span></div><div class="exam-routine"><b>8:30–9 PM</b><span>Active recall, questions and mistake log</span></div><div class="exam-routine"><b>9–10 PM</b><span>Wind down and prepare for sleep</span></div><p class="exam-muted">Move these blocks around your actual class timetable. Protect sleep and meal breaks.</p></div>
+ <div class="exam-panel"><h3>Today's study log</h3><label>Date<input type="date" id="study-date"></label><label>Main subject<select id="study-subject"><option value="CIT 2206">CIT 2206 · Advanced OOP</option><option value="CIT 2207">CIT 2207 · Event Driven Programming</option><option value="CIT 2208">CIT 2208 · Front-End Development</option><option value="BCM 2203">BCM 2203 · Taxation</option><option value="BCM 2206">BCM 2206 · Operations Research</option><option value="SAS 2101">SAS 2101 · Probability & Statistics II</option><option value="BSM 1101">BSM 1101 · Procurement</option><option value="IGS 2102">IGS 2102 · Communication Skills</option></select></label><label>Topics covered<textarea id="study-topics" rows="3" placeholder="What did you revise today?"></textarea></label><label>Questions attempted<input type="number" id="study-questions" min="0" placeholder="0"></label><label>What do I need to revisit?<textarea id="study-revisit" rows="3"></textarea></label><button type="button" id="save-study">Save today's study log</button><p id="study-saved" class="exam-muted" role="status"></p></div>
+</div>
+<p class="box" id="today"></p><h2>BBIT 2.2 units and examination timetable</h2><p>Dates and venues are blank until your official timetable is out.</p><div id="units"></div>
 <div class="box" style="margin-top:14px"><h3>Difficult topics</h3><ul id="hard"></ul></div><div id="forms"></div></section>
-<section id="calendar"><div class="row"><button id="prev">Previous</button><button id="next">Next</button></div><div class="box"><h3 id="month"></h3><div class="cal" id="cal"></div></div><h2>2027 at a glance</h2><div class="row" id="glance"></div></section>
+<section id="calendar"><div class="row"><button id="prev">Previous</button><button id="next">Next</button></div><div class="box"><h3 id="month"></h3><div class="cal" id="cal"></div><p>Tap a day to add to it.</p><ul id="day"></ul></div><h2>2027 at a glance</h2><div class="row" id="glance"></div></section>
 <section id="plan"><details><summary>Month by month</summary><ol><li>January: reset. Vision board, budget, academic plan, CV, profiles, creative identities.</li><li>February: BBIT skills, portfolio, internship research, scholarship applications.</li><li>March: writing, YouTube, video editing, music and dance.</li><li>April: spending review, savings, clothing business plan.</li><li>May: internship applications, events, networking, interview skills.</li><li>June: reading, philosophy, writing voice, confidence, emotional check-in.</li><li>July: clothing venture, content, poetry.</li><li>August: BBIT progress, GitHub, practical projects, skill gaps.</li><li>September: scholarships, fellowships, professional experience, network.</li><li>October: friendships, family, faith, community, community projects.</li><li>November: audit savings, business, creativity, career and routines.</li><li>December: celebrate, reflect and create the 2028 vision.</li></ol></details><details><summary>Weekly routine</summary><p>Adjust around classes and exams.</p><ul><li>Monday: academics, planning, skills</li><li>Tuesday: academics, career, exercise</li><li>Wednesday: academics, writing, creative work</li><li>Thursday: academics, projects, professional development</li><li>Friday: academics, social life, errands</li><li>Saturday: business, content, dance, hobbies</li><li>Sunday: church, family, rest, reflection</li></ul><p>Daily: eat properly, attend to studies, do one thing for your future, take time for yourself, stay connected, rest enough.</p></details><details><summary>Monthly review</summary><ol><li>What did I accomplish?</li><li>What did I learn?</li><li>What did I spend money on?</li><li>How did I progress academically?</li><li>Did my creative projects move?</li><li>Did I take care of my wellbeing?</li><li>Which relationships brought mutual support?</li><li>What did I avoid that I should address?</li><li>What am I proud of?</li><li>What will I do differently next month?</li></ol></details></section><section id="letter"><div class="box"><textarea id="lt" rows="16" aria-label="Letter to my future self" placeholder="Dear future me..."></textarea></div></section></main><div id="cheer" role="status" hidden></div>
 <script>
 const $=s=>document.querySelector(s),KEY='vision-board';
@@ -76,7 +102,12 @@ try{extra=JSON.parse(localStorage.getItem(KEY+'-extra'))||[]}catch(e){}
 const keep=()=>{try{localStorage.setItem(KEY+'-extra',JSON.stringify(extra))}catch(e){$('#msg').textContent='Couldn’t save that. Storage may be full.'}};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const go=v=>{view=v;$('#q').value='';render()};
-function item(x){return el('li',{},el('label',{},el('input',{type:'checkbox',checked:x.done,onchange(){x.done=this.checked;keep();render()}}),el('span',{textContent:' '+x.text+(x.date?' ('+x.date+')':'')})),el('button',{className:'x',textContent:'✕',ariaLabel:'Remove',onclick(){extra.splice(extra.indexOf(x),1);keep();render()}}))}
+const STICKERS={task:'✅',deadline:'⏰',exam:'📝',class:'📚',event:'📌',birthday:'🎂',faith:'🙏',money:'💰',social:'🎉',health:'💪'};
+const mark=x=>STICKERS[x.kind||x.type]||'📝';
+let picked='';
+function gcal(x){if(!x.date)return '';const d=new Date(x.date+'T00:00');d.setDate(d.getDate()+1);
+ return el('a',{href:'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.text)+'&dates='+x.date.replaceAll('-','')+'/'+iso(d).replaceAll('-','')+(x.kind==='birthday'?'&recur=RRULE:FREQ%3DYEARLY':''),target:'_blank',rel:'noopener',textContent:'+ Google',title:'Add to Google Calendar',style:'color:inherit;white-space:nowrap'})}
+function item(x){return el('li',{},el('label',{},el('input',{type:'checkbox',checked:x.done,onchange(){x.done=this.checked;keep();render()}}),el('span',{textContent:' '+mark(x)+' '+x.text+(x.date?' ('+x.date+')':'')})),gcal(x),el('button',{className:'x',textContent:'✕',ariaLabel:'Remove',onclick(){extra.splice(extra.indexOf(x),1);keep();render()}}))}
 function render(){
  const cats=[...new Set(pins.map(p=>p.cat))],pages=['HQ','Profile','Journal','Exams','Calendar','Plan','Letter'],folder=!pages.includes(view),q=$('#q').value.toLowerCase(),now=new Date();
  $('#nav').replaceChildren(el('b',{textContent:me.dash||'2027 Life HQ'}),...['HQ','Profile','Journal','Exams',...cats,'Calendar','Plan','Letter'].map(v=>{const b=el('button',{textContent:v==='HQ'?'My headquarters':v==='Plan'?'Roadmap and routines':v,onclick(){go(v)}});b.setAttribute('aria-current',v===view);return b}));
@@ -93,8 +124,10 @@ function render(){
  $('#month').textContent=shown.toLocaleDateString(undefined,{month:'long',year:'numeric'});
  const cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>el('b',{textContent:d}));
  for(let i=(shown.getDay()+6)%7;i>0;i--)cells.push(el('span'));
- for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=iso(new Date(y,m,d));cells.push(el('div',{className:k===iso(now)?'today':''},String(d),...[...extra,...examDates()].filter(x=>x.date===k).map(x=>el('em',{textContent:x.text,title:x.text}))))}
+ for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=iso(new Date(y,m,d));cells.push(el('div',{className:k===iso(now)?'today':'',style:'cursor:pointer'+(k===picked?';outline:3px solid #7b1e3a':''),tabIndex:0,onclick(){picked=k;$('#when').value=k;render();$('#what').focus()},onkeydown(e){if(e.key==='Enter')this.click()}},String(d),...[...extra,...examDates()].filter(x=>x.date===k).map(x=>el('em',{textContent:mark(x)+' '+x.text,title:x.text}))))}
  $('#cal').replaceChildren(...cells);
+ $('#day').replaceChildren(...extra.filter(x=>x.date===picked).map(item));
+ $('#add').hidden=view==='HQ'?me['hide-add']===true:view!=='Calendar';
  $('#glance').replaceChildren(...Array.from({length:12},(_,i)=>{const n=extra.filter(x=>x.date&&x.date.startsWith('2027-'+String(i+1).padStart(2,'0'))).length;return el('button',{textContent:new Date(2027,i).toLocaleDateString(undefined,{month:'short'})+' ('+n+')',onclick(){shown=new Date(2027,i);render()}})}));
 }
 function card(p){
@@ -120,7 +153,7 @@ function shrink(file){return new Promise(res=>{if(!file)return res('');const i=n
 const UNITS=[['CIT 2206','Advanced Object-Oriented Programming'],['CIT 2207','Application and Event Driven Programming'],['CIT 2208','Front-End Development'],['BCM 2203','Introduction to Taxation'],['BCM 2206','Operations Research'],['SAS 2101','Probability and Statistics II'],['BSM 1101','Principles of Procurement'],['IGS 2102','Communication Skills: African Technology and Literature']];
 let ex={},open=new Set();try{ex=JSON.parse(localStorage.getItem(KEY+'-exams'))||{}}catch(e){}
 const put=(k,v)=>{ex[k]=v;try{localStorage.setItem(KEY+'-exams',JSON.stringify(ex))}catch(e){$('#msg').textContent='Couldn’t save that. Storage may be full.'}};
-function examDates(){return UNITS.map(([c])=>({date:ex[c+'.date'],text:c+' exam'}))}
+function examDates(){return UNITS.map(([c])=>({date:ex[c+'.date'],text:c+' exam',kind:'exam'}))}
 function field(k,label,type,after){const i=el(type==='area'?'textarea':'input',type==='area'?{rows:2}:{type});
  if(type==='checkbox'){i.checked=!!ex[k];i.onchange=()=>{put(k,i.checked);after&&after()};return el('label',{className:'f'},i,el('span',{textContent:' '+label}))}
  i.value=ex[k]||'';i.oninput=()=>put(k,i.value);if(after)i.onchange=after;return el('label',{className:'f'},label+' ',i)}
@@ -145,6 +178,23 @@ function drawExams(){
  $('#units').replaceChildren(...UNITS.map(unit));
  const h=UNITS.flatMap(([c])=>(ex[c+'.topics']||[]).filter(t=>t.hard).map(t=>c+': '+t.text));
  $('#hard').replaceChildren(...(h.length?h:['Tick “hard” on a topic and it shows here.']).map(t=>el('li',{textContent:t})))}
+// January–February exam planner: saves progress in this browser alongside the existing app.
+const EXAM_PLAN_KEY=KEY+'-jan-feb-2027';
+let examPlan={};try{examPlan=JSON.parse(localStorage.getItem(EXAM_PLAN_KEY))||{}}catch(e){}
+function saveExamPlan(){try{localStorage.setItem(EXAM_PLAN_KEY,JSON.stringify(examPlan))}catch(e){$('#msg').textContent='Could not save exam planner data. Storage may be full.'}}
+function examChecks(containerId,key,items){const host=$('#'+containerId);host.replaceChildren(...items.map((label,i)=>{const id=key+'-'+i;const input=el('input',{type:'checkbox',checked:!!examPlan[id],onchange(){examPlan[id]=this.checked;saveExamPlan()}});return el('label',{},input,document.createTextNode(label))}))}
+examChecks('jan-checks','jan',['Collected notes for all eight units','Obtained available past papers','Identified difficult topics in every unit','Completed first revision of all eight units','Practised programming questions','Practised simplex and statistics calculations','Completed timed exam questions','Reviewed mistakes and weak areas']);
+examChecks('feb-checks','feb',['Reviewed condensed notes for all units','Completed final past-paper practice','Revisited difficult topics','Checked official exam dates and venues','Prepared exam materials','Planned revision around paper order']);
+examChecks('examday-checks','examday',['Student ID and exam card','Permitted stationery','Calculator / ruler where permitted','Confirmed venue and reporting time','Meal and water planned','Arrive with time to spare']);
+const examTabs=[...document.querySelectorAll('[data-exam-tab]')];
+examTabs.forEach(b=>b.addEventListener('click',()=>{examTabs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));['jan','feb','daily'].forEach(k=>$('#exam-'+k).hidden=k!==b.dataset.examTab)}));
+$('#official-notes').value=examPlan.officialNotes||'';$('#official-notes').addEventListener('input',e=>{examPlan.officialNotes=e.target.value;saveExamPlan()});
+$('#study-date').value=iso(new Date());
+const studyFields=['study-date','study-subject','study-topics','study-questions','study-revisit'];
+function loadStudyLog(){const key=$('#study-date').value||iso(new Date()),log=(examPlan.logs||{})[key]||{};studyFields.slice(1).forEach(id=>$('#'+id).value=log[id]??($('#'+id).tagName==='SELECT'?$('#'+id).options[0].value:''));$('#study-saved').textContent=log.saved?'Saved study log for '+key+'.':''}
+$('#study-date').addEventListener('change',loadStudyLog);
+$('#save-study').addEventListener('click',()=>{const key=$('#study-date').value||iso(new Date());examPlan.logs=examPlan.logs||{};const log={};studyFields.slice(1).forEach(id=>log[id]=$('#'+id).value);log.saved=true;examPlan.logs[key]=log;saveExamPlan();$('#study-saved').textContent='Study log saved for '+key+'.'});
+loadStudyLog();
 function box(title,...kids){return el('details',{},el('summary',{textContent:title}),...kids)}
 const now0=new Date(),dayKey='day'+now0.toDateString(),weekKey='week'+new Date(now0-(now0.getDay()+6)%7*864e5).toDateString();
 const areas=(pre,list)=>list.split('|').map(t=>field(pre+t,t,'area'));
@@ -190,7 +240,7 @@ const THEMES={'Jungle':['#0c3b2a','#17613f','#e0b04b'],'Burgundy':['#4a1024','#7
 const PRINTS={zebra:'',dots:'radial-gradient(#10261c 3px,transparent 4px) 0 0/14px 14px #f7f3e6',stripes:'repeating-linear-gradient(45deg,#f7f3e6 0 8px,#10261c 8px 12px)',plain:'linear-gradient(var(--sun),var(--sun))'};
 function style(){const c=me.colors||THEMES.Jungle,root=document.documentElement.style;['bg','side','sun'].forEach((n,i)=>{root.setProperty('--'+n,c[i]);$('#c'+n).value=c[i]});
  const p=PRINTS[me.print];p?root.setProperty('--z',p):root.removeProperty('--z');$('#print').value=me.print||'zebra';
- for(const [k,q] of [['folders','#folders'],['add','#add'],['lists','#hq .two']]){const on=me['hide-'+k]!==true;$('#s-'+k).checked=on;$(q).hidden=!on}}
+ for(const [k,q] of [['folders','#folders'],['add','#add'],['lists','#hq .two']]){const on=me['hide-'+k]!==true;$('#s-'+k).checked=on;if(k!=='add')$(q).hidden=!on}}
 $('#themes').append(...Object.entries(THEMES).map(([n,c])=>{const b=el('button',{type:'button',textContent:n,onclick(){me.colors=[...c];keepMe();style()}});b.style.cssText='background:'+c[1]+';color:#fff;border:3px solid '+c[2];return b}));
 ['bg','side','sun'].forEach((n,i)=>$('#c'+n).oninput=e=>{const c=[...(me.colors||THEMES.Jungle)];c[i]=e.target.value;me.colors=c;keepMe();style()});
 $('#print').onchange=e=>{me.print=e.target.value;keepMe();style()};
@@ -203,7 +253,7 @@ $('#imp').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 $('#f').onsubmit=async e=>{e.preventDefault();const f=e.target,cat=$('#c').value;
  pins.unshift({title:$('#t').value,cat,date:$('#d').value,img:await shrink($('#p').files[0]),steps:[]});f.reset();view=cat;render();save()};
-$('#add').onsubmit=e=>{e.preventDefault();extra.push({type:$('#type').value,text:$('#what').value,date:$('#when').value,done:false});keep();e.target.reset();render()};
+$('#add').onsubmit=e=>{e.preventDefault();const kind=$('#type').value;extra.push({type:['task','deadline'].includes(kind)?'task':'event',kind,text:$('#what').value,date:$('#when').value,done:false});keep();e.target.reset();render()};
 $('#q').oninput=render;
 $('#prev').onclick=()=>{shown.setMonth(shown.getMonth()-1);render()};$('#next').onclick=()=>{shown.setMonth(shown.getMonth()+1);render()};
 const SEED=[];
@@ -211,3 +261,4 @@ let seeded;try{seeded=localStorage.getItem(KEY+'-2027')}catch(e){}
 if(!seeded){pins.push(...SEED.map(([cat,title,s])=>({cat,title,date:'2027-12-31',img:'',steps:s.split('|').map(text=>({text,done:false}))})));save();try{localStorage.setItem(KEY+'-2027',1)}catch(e){}}
 render();
 </script></body></html>
+
